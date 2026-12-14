@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "editor": "node editor/server.mjs",
+    "test:editor": "node --test editor/editor.test.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "new": "node scripts/new-post.mjs",
@@ -17,6 +19,7 @@
     "rehype-katex": "^7.0.1",
     "rehype-raw": "^7.0.0",
     "remark-math": "^6.0.0",
-    "unist-util-visit": "^5.2.0"
+    "unist-util-visit": "^5.2.0",
+    "yaml": "^2.9.1"
   }
 }

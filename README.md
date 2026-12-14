@@ -2,9 +2,20 @@
 
 [博客首页](https://asoat.github.io/) · [文章归档](https://asoat.github.io/archives/) · [RSS](https://asoat.github.io/rss.xml)
 
-这个技术博客使用 Astro 生成静态页面，KaTeX 在构建时排版数学公式。写文章只需编辑 Markdown 文件。站点名称、署名和副标题在 [src/site.js](src/site.js)，关于页在 [src/about.md](src/about.md)。
+这个技术博客使用 Astro 生成静态页面，KaTeX 在构建时排版数学公式。站点名称、署名和副标题在 [src/site.js](src/site.js)，关于页在 [src/about.md](src/about.md)。
 
-## 本地写作
+## 使用本机网页编辑器
+
+首次克隆项目请先安装 Node.js 24 和 Git，运行 `npm ci` 并确认 Git 能推送到当前仓库。Windows 可以双击 `启动编辑器.cmd`，也可以在项目根目录运行 `npm run editor`。访问 [http://127.0.0.1:4323/](http://127.0.0.1:4323/)，写作期间保持服务运行。命令行前台运行时按 Ctrl+C 可停止服务。
+
+1. 点击「新建」，填写标题、分类与标签。网址名自动生成，也可以在首次保存前改成小写英文、数字和连字符，例如 `my-first-post`。
+2. 在左侧写 Markdown，右侧预览。用工具栏插入链接、公式、代码和摘要分隔线。支持粘贴截图，拖入图片、MP4、WebM、PDF 或 TeX 数学片段。单个媒体文件上限 50 MiB，TeX 片段上限 256 KiB。
+3. 按 **Ctrl+S** 或点击「保存草稿」。网页编辑器将草稿和素材放在 Git 忽略的 `.editor/drafts/` 和 `.editor/uploads/`。修改已发布文章并保存草稿时，线上版本保持原样。草稿只在这台电脑上，请另行备份。
+4. 点击「发布文章」并确认。编辑器把正文写入 `src/posts/`，把引用的媒体和公式分别复制到 `public/media/`、`src/formulas/`，用 Git 已登录的账号推送到 ASOAT 的公开仓库。只提交当前文章和引用的本地文件。推送后可点「部署记录」查看 GitHub Pages 的构建结果。日期只控制排序，不会定时发布。
+
+编辑器只监听本机回环地址，公网没有编辑入口。它要求当前分支为 `main`、推送地址为 `https://github.com/ASOAT/asoat.github.io.git`。如果推送时网络中断，恢复连接后先原样重试发布。如果有其他未推送的提交或有文件冲突，请先检查 `git status`。运行 `npm run test:editor` 可以在临时仓库验证草稿和发布功能。
+
+## 直接编辑 Markdown 文件
 
 使用 Node.js 24，在项目根目录运行下列命令。第一次克隆项目或依赖变化时先执行 `npm ci`。Windows PowerShell 如果限制运行 npm 脚本，可以用 `npm.cmd`。
 
@@ -58,7 +69,7 @@ $$
 [关于本站](/about/)
 ```
 
-## 发布
+## 手动发布
 
 1. 将准备发布的文章的 `draft` 改为 `false`，检查日期、分类和链接。
 2. 运行 `npm test`，构建并检查页面、站内资源、锚点、RSS 和搜索索引。
