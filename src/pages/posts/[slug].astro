@@ -1,0 +1,23 @@
+---
+import Blog from '../../layouts/Blog.astro';
+import Article from '../../components/Article.astro';
+import { posts } from '../../lib/posts';
+import { renderMarkdown } from '../../lib/markdown';
+
+export function getStaticPaths() {
+  return posts.map((post, index) => ({
+    params: { slug: post.slug }, props: { index },
+  }));
+}
+const { index } = Astro.props;
+const post = posts[index];
+const { code, metadata } = await renderMarkdown(post.content);
+const older = posts[index + 1], newer = posts[index - 1];
+---
+<Blog title={post.title} headings={metadata.headings.filter(h => h.depth === 2)}>
+  <Article post={post} html={code} />
+  <nav class="pager" aria-label="相邻文章">
+    {older && <a href={older.href}>← {older.title}</a>}
+    {newer && <a href={newer.href}>{newer.title} →</a>}
+  </nav>
+</Blog>

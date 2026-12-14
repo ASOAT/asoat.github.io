@@ -1,0 +1,21 @@
+---
+import { dateLabel, categoryUrl } from '../lib/posts';
+import { site } from '../site';
+
+const { post, html, preview = false } = Astro.props;
+const Title = preview ? 'h2' : 'h1';
+---
+<article class="post">
+  <Title class="post-title">
+    {post.draft && <small>草稿 · </small>}
+    {preview ? <a href={post.href}>{post.title}</a> : post.title}
+  </Title>
+  <div class="meta">
+    <time datetime={post.iso}>{dateLabel(post)}</time>
+    <a href={categoryUrl(post.category)}>{post.category}</a>
+    <span>{post.sample ? '示例文章' : site.author}</span>
+  </div>
+  <div class="prose" set:html={html}></div>
+  {preview && <a class="more" href={post.href} aria-label={'继续阅读：' + post.title}>继续阅读 →</a>}
+  {!preview && post.tags.length > 0 && <p class="tags">标签　{post.tags.join('、')}</p>}
+</article>

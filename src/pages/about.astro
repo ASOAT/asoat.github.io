@@ -1,0 +1,10 @@
+---
+import Blog from '../layouts/Blog.astro';
+import about from '../about.md?raw';
+import { renderMarkdown } from '../lib/markdown';
+const { code } = await renderMarkdown(about);
+---
+<Blog title="关于">
+  <h1>关于</h1>
+  <div class="prose" set:html={code}></div>
+</Blog>

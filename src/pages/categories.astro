@@ -1,0 +1,9 @@
+---
+import Blog from '../layouts/Blog.astro';
+import IndexList from '../components/IndexList.astro';
+import { categories } from '../lib/posts';
+---
+<Blog title="文章分类">
+  <h1>文章分类</h1>
+  <IndexList groups={categories} />
+</Blog>

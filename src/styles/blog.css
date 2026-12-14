@@ -1,0 +1,121 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #202832;
+  --navy: #152e49;
+  --blue: #205689;
+  --muted: #697480;
+  --line: #d8dfe4;
+  --serif: Georgia, 'Times New Roman', 'Noto Serif SC', 'Songti SC', STSong, SimSun, serif;
+  --sans: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+body {
+  max-width: 1060px;
+  width: 88%;
+  margin: auto;
+  background: #fff;
+  color: var(--ink);
+  font: 17px/1.9 var(--serif);
+  overflow-wrap: anywhere;
+}
+h1, h2, h3 { margin: 0; color: var(--navy); line-height: 1.45; font-weight: 700 }
+h1, .post-title { font-size: 1.7em; letter-spacing: .012em }
+h2 { font-size: 1.3em }
+h3 { font-size: 1.1em }
+a { color: var(--blue); text-decoration: none; text-underline-offset: .2em }
+a:hover, .prose a { text-decoration: underline; text-decoration-thickness: 1px }
+a:hover { color: #123857 }
+a:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px }
+:target { scroll-margin: 1rem }
+.skip:not(:focus), .sr-only { position: absolute; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%) }
+
+.masthead { display: flex; align-items: center; justify-content: space-between; padding: 34px 0 23px }
+.brand { display: block; color: var(--navy); font-size: 46px; font-weight: bold; line-height: 1.1; letter-spacing: -.035em }
+.brand:hover, header nav a:hover { text-decoration: none }
+.masthead p { margin: 9px 0 0; font-size: 15px; color: #586470; line-height: 1.6; letter-spacing: .035em }
+.masthead-plot { width: 216px; color: #517290; margin: -9px 8px -8px 0 }
+header nav {
+  display: flex; align-items: center; gap: 38px;
+  border-block: 1px solid #c4cfd8;
+  line-height: 46px; font-size: 16px;
+}
+header nav a { font-weight: 600; color: var(--navy); letter-spacing: .05em }
+header nav a[aria-current], header nav a:hover { color: var(--blue); box-shadow: 0 2px var(--blue) }
+.rss { display: flex; align-items: center; margin-left: auto; font-size: 15px; color: var(--blue); letter-spacing: 0; font-weight: 400 }
+.rss svg { color: #d47729; margin-right: 7px }
+.rss span { margin-left: 5px }
+.mobile-search { display: none }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) 25%; gap: 7%; margin: 37px 0 64px }
+aside { font-size: 15px; line-height: 1.7; padding-top: 3px }
+.search label { display: flex; align-items: center; border: 1px solid #c3cdd5; border-radius: 3px; padding: 0 12px; gap: 9px }
+.search svg { color: var(--muted); width: 18px; height: 18px; flex-shrink: 0 }
+.search input { appearance: none; border: none; background: none; height: 40px; width: 100%; min-width: 0; font: 14px var(--sans); color: var(--ink); outline: none }
+.search label:focus-within { outline: 1px solid var(--blue) }
+#results { margin-top: 14px; color: var(--muted); max-height: 310px; overflow: auto }
+aside section { margin-top: 30px }
+aside h2 { font-size: 18px; border-bottom: 1px solid var(--line); padding-bottom: 8px; letter-spacing: .04em }
+aside ul, .listing ul { padding: 0; list-style: none }
+aside ul, aside ol { margin: 12px 0 0; display: grid; gap: 8px }
+aside ol { padding-left: 1.45em; color: var(--muted) }
+.count { display: flex; justify-content: space-between }
+.count span { font: 14px/1.8 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums }
+
+.post-title a { color: #163e65 }
+.meta, .tags, footer, .listing time { font: 14px/1.7 var(--sans); color: var(--muted) }
+.meta { display: flex; flex-wrap: wrap; align-items: center; margin: 9px 0 22px; font-size: 13.5px }
+.meta > * + *::before { content: '·'; display: inline-block; color: #828c98; margin: 0 11px }
+.post + .post, .all, .pager, .tags { border-top: 1px solid var(--line); margin-top: 33px; padding-top: 30px }
+.more, .all { font-size: 16px; font-weight: 600 }
+.all { display: block }
+.pager, footer { display: flex; justify-content: space-between; gap: 1em; font-size: 15px }
+.pager a + a { text-align: right }
+footer { border-top: 1px solid var(--line); padding: 17px 0 36px; font-size: 14px }
+.listing { margin-top: 1.6em }
+.listing h2 { padding-bottom: .4em; border-bottom: 1px solid var(--line) }
+.listing li { display: flex; gap: 1.4em; margin: .5em 0; align-items: baseline }
+.listing time { flex-shrink: 0; font-variant-numeric: tabular-nums }
+.listing:target h2 { color: var(--blue) }
+.prose p, .prose pre, .prose blockquote, .prose ul, .prose ol { margin: 1em 0 }
+.prose h2, .prose h3 { margin: 1.6em 0 .7em }
+.prose blockquote { border-left: 3px solid #b1c0cf; padding-left: 1.2em; color: #49596a }
+.prose img, .prose video, .prose iframe { display: block; margin: 1.4em auto; max-width: 100% }
+.prose video, .prose iframe { width: 100%; aspect-ratio: 16/9; border: none }
+.prose img { height: auto }
+.prose code { font: .9em/1.7 Consolas, 'Liberation Mono', monospace }
+.prose :not(pre) > code { background: #f0f3f7; padding: .12em .3em }
+.prose pre { padding: 16px 20px; overflow: auto; background: #f7f9fb !important; border: 1px solid #e0e5e9; font-size: 16px; line-height: 1.55 }
+.prose table { display: block; overflow: auto; border-collapse: collapse }
+.prose th, .prose td { padding: .35em .9em; border: 1px solid var(--line) }
+.prose th { background: #f7f9fb }
+.prose .katex { font-size: 1.09em; color: #131e2c }
+.prose .katex-display { overflow: auto hidden; padding: .38em 0; margin: 1.05em 0 }
+.prose .katex-display > .katex { width: max-content; min-width: 100%; font-size: 1.2em }
+.prose .katex, .prose pre { overflow-wrap: normal }
+
+@media (max-width: 950px) {
+  body { width: 92% }
+  .columns { grid-template-columns: minmax(0, 1fr) 230px; gap: 5% }
+}
+@media (max-width: 760px) {
+  body { width: auto; margin: 0 5.5%; font-size: 16px }
+  .masthead { padding: 26px 0 18px; position: relative }
+  .brand { font-size: 35px }
+  .masthead p { font-size: 13px; letter-spacing: 0 }
+  .masthead-plot { position: absolute; right: 0; top: 20px; width: min(28%, 115px); margin: 0 }
+  header nav { font-size: 15px; gap: min(5vw, 28px); line-height: 42px }
+  .rss { font-size: 14px }
+  .rss span { display: none }
+  .mobile-search { display: inline }
+  .columns { display: block; margin: 26px 0 36px }
+  h1, .post-title { font-size: 1.47em }
+  aside { margin-top: 38px; padding-top: 28px; border-top: 1px solid var(--line) }
+  .meta { font-size: 12px; margin: 7px 0 17px }
+  .meta > * + *::before { margin: 0 7px }
+  .listing li { gap: .9em }
+  .listing time { font-size: 12px }
+  .prose pre { font-size: 15px; padding: 12px }
+  .prose .katex-display > .katex { font-size: 1.09em }
+}
+@media (max-width: 380px) {
+  .masthead-plot { display: none }
+  header nav { gap: 3.6vw }
+}

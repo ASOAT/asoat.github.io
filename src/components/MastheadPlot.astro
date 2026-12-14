@@ -1,0 +1,21 @@
+---
+// Orthographic projection of two Gaussian peaks on a rectangular grid.
+function project(i, j) {
+  const x = (i - 18) / 6;
+  const y = (j - 12) / 5;
+  const z = Math.exp(-((x - 0.75) ** 2 + (y + 0.2) ** 2) * 0.85)
+    + 0.51 * Math.exp(-((x + 1.25) ** 2 + (y - 0.2) ** 2) * 1.25);
+  return [(106 + 24 * x + 13 * y).toFixed(1), (65 - 4 * x + 8 * y - 56 * z).toFixed(1)].join(',');
+}
+const strips = Array.from({ length: 24 }, (_, j) => {
+  const row = Array.from({ length: 37 }, (_, i) => project(i, j));
+  const next = row.map((_, i) => project(i, j + 1));
+  return {
+    face: [...row, ...next.slice().reverse()].join(' '),
+    lines: row.map((a, i) => 'M' + a + 'L' + next[i]).join(''),
+  };
+});
+---
+<svg class="masthead-plot" aria-hidden="true" viewBox="0 0 212 100" fill="white" stroke="currentColor" stroke-width="0.63" stroke-linejoin="round">
+  {strips.map(({ face, lines }) => <><polygon points={face} /><path d={lines} /></>)}
+</svg>

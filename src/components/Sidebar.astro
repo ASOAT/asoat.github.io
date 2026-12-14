@@ -1,0 +1,79 @@
+---
+import { posts, months, categories, categoryUrl, monthLabel } from '../lib/posts';
+import { url } from '../site';
+
+const { headings = [] } = Astro.props;
+---
+<aside aria-label="查找文章" id="sidebar">
+  <div role="search" class="search">
+    <label>
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+      </svg>
+      <input id="search" type="search" placeholder="搜索文章…" aria-label="搜索文章" autocomplete="off" data-index={url('search.json')} />
+    </label>
+    <div id="results" aria-live="polite" hidden></div>
+  </div>
+
+  {headings.length > 0 && (
+    <section>
+      <h2>本文目录</h2>
+      <ol>{headings.map(h => <li><a href={'#' + h.slug}>{h.text}</a></li>)}</ol>
+    </section>
+  )}
+  <section>
+    <h2>近期文章</h2>
+    <ul>{posts.slice(0, 5).map(post => <li><a href={post.href}>{post.title}</a></li>)}</ul>
+  </section>
+  <section>
+    <h2>文章分类</h2>
+    <ul>{categories.map(([category, items]) => (
+      <li><a class="count" href={categoryUrl(category)}>{category}<span>{items.length}</span></a></li>
+    ))}</ul>
+  </section>
+  <section>
+    <h2>按月归档</h2>
+    <ul>{months.slice(0, 6).map(([month, items]) => (
+      <li><a class="count" href={url('archives/#' + month)}>{monthLabel(month)}<span>{items.length}</span></a></li>
+    ))}</ul>
+    {months.length > 6 && <a href={url('archives/')}>全部归档 →</a>}
+  </section>
+</aside>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#search')!;
+  const output = document.querySelector<HTMLDivElement>('#results')!;
+  type Hit = { title: string; href: string; text: string };
+  let index: Promise<Hit[]> | undefined;
+
+  async function search() {
+    const query = input.value.trim().toLowerCase();
+    output.hidden = !query;
+    output.replaceChildren();
+    if (!query) return;
+    try {
+      index ??= fetch(input.dataset.index!).then(response => response.json());
+      const items = await index;
+      if (query !== input.value.trim().toLowerCase()) return;
+      const matches = items.filter(item => item.text.includes(query));
+      const list = document.createElement('ul');
+      for (const item of matches) {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = item.href;
+        link.textContent = item.title;
+        li.append(link);
+        list.append(li);
+      }
+      output.replaceChildren(matches.length ? '找到 ' + matches.length + ' 篇文章' : '没有找到相关文章', list);
+    } catch {
+      index = undefined;
+      output.textContent = '暂时无法搜索，请重试。';
+    }
+  }
+  input.addEventListener('input', search);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter') output.querySelector('a')?.focus();
+  });
+  window.addEventListener('pageshow', search);
+</script>

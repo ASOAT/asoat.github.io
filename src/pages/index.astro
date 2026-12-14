@@ -1,0 +1,17 @@
+---
+import Blog from '../layouts/Blog.astro';
+import Article from '../components/Article.astro';
+import { posts } from '../lib/posts';
+import { renderMarkdown } from '../lib/markdown';
+import { site, url } from '../site';
+
+const latest = await Promise.all(posts.slice(0, 5).map(async post => {
+  const excerpt = post.content.split(/<!--\s*more\s*-->/i)[0];
+  return { post, html: (await renderMarkdown(excerpt)).code };
+}));
+---
+<Blog>
+  <h1 class="sr-only">{site.title}</h1>
+  {latest.map(({ post, html }) => <Article post={post} html={html} preview />)}
+  {posts.length === 0 ? <p>还没有文章。</p> : <a class="all" href={url('archives/')}>全部文章 →</a>}
+</Blog>

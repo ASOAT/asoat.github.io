@@ -1,0 +1,16 @@
+---
+import { monthLabel } from '../lib/posts';
+const { groups, byMonth = false } = Astro.props;
+---
+{groups.map(([key, items]) => (
+  <section class="listing" id={key}>
+    <h2>{byMonth ? monthLabel(key) : key}</h2>
+    <ul>{items.map(post => (
+      <li>
+        <time datetime={post.iso}>{post.iso}</time>
+        <a href={post.href}>{post.draft ? '草稿 · ' : ''}{post.title}</a>
+      </li>
+    ))}</ul>
+  </section>
+))}
+{groups.length === 0 && <p>还没有文章。</p>}
