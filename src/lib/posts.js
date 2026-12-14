@@ -8,7 +8,6 @@ const metadata = z.object({
   category: z.string().trim().min(1).default('未分类'),
   tags: z.array(z.string()).default([]),
   draft: z.boolean().default(false),
-  sample: z.boolean().default(false),
 });
 
 const files = import.meta.glob('/src/posts/*.md', { eager: true, query: '?raw', import: 'default' });
@@ -25,7 +24,7 @@ export const posts = Object.entries(files).map(([filename, source]) => {
     href: url('posts/' + encodeURIComponent(slug) + '/'),
   };
 }).filter(post => !post.draft || import.meta.env.DEV)
-  .sort((a, b) => b.date - a.date || Number(a.sample) - Number(b.sample) || a.slug.localeCompare(b.slug));
+  .sort((a, b) => b.date - a.date || a.slug.localeCompare(b.slug));
 
 export const months = Object.entries(Object.groupBy(posts, post => post.month));
 export const categories = Object.entries(Object.groupBy(posts, post => post.category));

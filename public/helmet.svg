@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 120" fill="none" stroke="#14283e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <title>Kimi Räikkönen · 7</title>
+  <path fill="white" d="M9 92 22 67l-2-15 5-6C31 23 51 9 80 9c33 0 56 21 58 54l5 6-2 8-5 2-9 20-25 4c-15 1-22 8-39 8l-52-6-4-6Z"/>
+  <g fill="#dc3237" stroke="none">
+    <path d="M31 39Q46 10 85 12L66 25l22-4-20 16 7-10-19 4 8-11Q46 26 31 39Z"/>
+    <path d="m79 35 21-20q25 8 33 35l-23-12 7-3-17-11Z"/>
+    <path d="m131 53 5 9-2 13-22 10 13-16-6-1ZM18 83l43 1 31-11-28 17-50 1Z"/>
+    <path d="m78 45 46 5-27 36-14 4 23-33-31-5Z"/>
+  </g>
+  <path d="M26 46q19-9 54-6l23 2M10 98l53 5 70-17m-65 15-8-6" stroke-width="3"/>
+  <path fill="#152c44" d="M21 51q16-7 50-5l3 9 9 6-23 15-35-2-4-8Z"/>
+  <path stroke="white" stroke-width="3" d="m30 55 18-2m6 0h4"/>
+  <path fill="#8297ac" stroke="none" d="M25 63q15 7 42 5l-9 5-32-2Z"/>
+  <circle cx="74" cy="60" r="6" fill="white" stroke-width="3"/>
+  <circle cx="74" cy="60" r="2" fill="#14283e" stroke="none"/>
+  <path d="m34 82-2 6m9-6-2 6m9-6-2 6m79-14 14-5" stroke-width="3"/>
+  <path d="m90 34 9-6 6 4M28 94l28 1" stroke-width="2.5"/>
+</svg>

@@ -32,7 +32,10 @@ a:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-o
 .brand { display: block; color: var(--navy); font-size: 46px; font-weight: bold; line-height: 1.1; letter-spacing: -.035em }
 .brand:hover, header nav a:hover { text-decoration: none }
 .masthead p { margin: 9px 0 0; font-size: 15px; color: #586470; line-height: 1.6; letter-spacing: .035em }
-.masthead-plot { width: 216px; color: #517290; margin: -9px 8px -8px 0 }
+.helmet { width: 116px; height: auto; margin: -6px 4px -4px 0 }
+.columns.empty { display: block; min-height: 30vh }
+.empty main { max-width: 720px }
+.empty main > p { color: var(--muted) }
 header nav {
   display: flex; align-items: center; gap: 38px;
   border-block: 1px solid #c4cfd8;
@@ -100,7 +103,7 @@ footer { border-top: 1px solid var(--line); padding: 17px 0 36px; font-size: 14p
   .masthead { padding: 26px 0 18px; position: relative }
   .brand { font-size: 35px }
   .masthead p { font-size: 13px; letter-spacing: 0 }
-  .masthead-plot { position: absolute; right: 0; top: 20px; width: min(28%, 115px); margin: 0 }
+  .helmet { position: absolute; right: 0; top: 12px; width: min(20%, 72px); margin: 0 }
   header nav { font-size: 15px; gap: min(5vw, 28px); line-height: 42px }
   .rss { font-size: 14px }
   .rss span { display: none }
@@ -116,6 +119,7 @@ footer { border-top: 1px solid var(--line); padding: 17px 0 36px; font-size: 14p
   .prose .katex-display > .katex { font-size: 1.09em }
 }
 @media (max-width: 380px) {
-  .masthead-plot { display: none }
+  .brand { font-size: 29px }
+  .helmet { top: 14px; width: 51px }
   header nav { gap: 3.6vw }
 }

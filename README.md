@@ -46,19 +46,17 @@ $$
 ## 公式、代码和媒体
 
 - 在 Markdown 里用 `$...$` 写行内公式。独立公式的两个 `$$` 分别占一行。
-- 复用公式时，在 [src/formulas/](src/formulas/) 里保存一段 TeX 数学表达式，文件内省略美元符号。在独立公式中写 `\input{fourier.tex}` 即可引用。支持 [KaTeX 语法](https://katex.org/docs/supported.html)，不编译包含导言区、宏包和正文的整份 LaTeX 文档。
-- 用三个反引号围出代码块，在开头指定语言，如 `python`。可参考[二分查找](src/posts/lower-bound.md)中的代码和表格。
-- 将图片、视频或 PDF 放在 [public/media/](public/media/)，在文章中使用以 `/media/` 开头的路径。外部链接可直接使用完整网址。请注意文件名的大小写。
+- 复用公式时，在 `src/formulas/` 里保存一段 TeX 数学表达式，文件内省略美元符号。在独立公式中写 `\input{formula.tex}` 即可引用。支持 [KaTeX 语法](https://katex.org/docs/supported.html)，不编译包含导言区、宏包和正文的整份 LaTeX 文档。
+- 用三个反引号围出代码块，在开头指定语言，如 `python`。
+- 将图片、视频或 PDF 放在 `public/media/`，在文章中使用以 `/media/` 开头的路径。外部链接可直接使用完整网址。请注意文件名的大小写。
 
 ```markdown
-![方波与傅里叶部分和](/media/fourier.png)
+![图片说明](/media/figure.png)
 
-<video controls playsinline preload="metadata" src="/media/fourier.mp4"></video>
+<video controls playsinline preload="metadata" src="/media/clip.mp4"></video>
 
-[傅里叶级数示例](/posts/fourier-series/)
+[关于本站](/about/)
 ```
-
-[傅里叶示例的 Markdown 源码](src/posts/fourier-series.md)与[对应的公式](src/formulas/fourier.tex)演示了这些写法。三篇示例均有 `sample: true` 标记。删除不需要的示例文章后，首页、搜索、分类、归档与 RSS 会在构建时更新。
 
 ## 发布
 

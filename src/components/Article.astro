@@ -13,7 +13,7 @@ const Title = preview ? 'h2' : 'h1';
   <div class="meta">
     <time datetime={post.iso}>{dateLabel(post)}</time>
     <a href={categoryUrl(post.category)}>{post.category}</a>
-    <span>{post.sample ? '示例文章' : site.author}</span>
+    <span>{site.author}</span>
   </div>
   <div class="prose" set:html={html}></div>
   {preview && <a class="more" href={post.href} aria-label={'继续阅读：' + post.title}>继续阅读 →</a>}
